@@ -25,7 +25,7 @@ h1:before,h1:after{content:"";display:inline-block;vertical-align:middle;width:5
 .pill{display:grid;place-items:center;height:30px;border:1.8px solid #ffdc80;border-radius:20px;background:linear-gradient(#453867,#251b45 55%,#18132c);box-shadow:0 2px 2px #210e29,0 1px 1px #fff6 inset;font-size:16px}
 #treasure,#rules,#clock,#prompt{position:absolute}
 #treasure{left:5px;top:8px;width:101px;color:var(--gold)}#treasure img{margin:auto;width:66px;filter:drop-shadow(0 4px 3px #47132388)}#treasure span{position:relative;margin-top:-10px;height:26px}
-#rules{top:94px;left:14px;width:82px}#rules:before,#treasure:before{content:"";position:absolute;inset:-6px}
+#rules{top:94px;left:14px;width:82px}#treasure:before{content:"";position:absolute;inset:-6px}
 #rules:active,#treasure:active{transform:scale(.94)}
 #clock{right:22px;top:13px;width:70px;height:70px;border:3px solid #ffdf83;border-radius:50%;background:conic-gradient(var(--ring,#ffe565) var(--time,100%),#75628b 0) content-box,#261d3b;padding:2px;box-shadow:0 0 0 4px #591d22,0 4px 10px #501729}
 #clock b{display:grid;place-items:center;position:absolute;inset:6px;border-radius:50%;background:#281c42;font-size:28px}#clock.symbol{background:none;box-shadow:none;border:none}#clock.symbol b{background:none}#clock img{width:65px;filter:drop-shadow(0 2px 3px #3e0b26)}
@@ -403,6 +403,79 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webki
 .compact #dialog.board .rankfoot{padding:5px 0}
 .compact #dialog.board .killline{margin-top:4px}
 #dialog.board .headrow #prizeHeader{white-space:nowrap}
+#treasure{top:5px;left:8px;width:96px}
+#treasure svg{width:66px}
+#treasure span{height:23px;font-size:15px}
+.tools{position:absolute;left:7px;top:84px;display:flex;gap:2px}
+.tools button{display:grid;justify-items:center;width:49px;gap:4px;font-size:13px;color:#fff7dc;text-shadow:0 2px 2px #210f24,0 0 5px #11051b}
+.tools svg,.plus{width:39px;height:39px;border-radius:50%;padding:6px;border:2px solid transparent;background:linear-gradient(#634598,#2e204e 70%) padding-box,linear-gradient(#fff4b6,#e39038,#ffdc81) border-box;box-shadow:0 2px 0 2px #3d1730,inset 0 2px 2px #fff4}
+.tools svg{stroke:#ffebaa;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4;fill:none}
+#clock{top:12px;right:23px}
+#prompt{top:92px;right:9px;width:98px;font-size:14px}
+#wallet{width:129px;justify-items:start;padding-left:7px;gap:6px}
+#wallet>span{font-size:13px;gap:2px}#wallet img{width:17px}#funds{font-size:20px}
+.plus{position:absolute;right:4px;top:16px;width:34px;height:34px;padding:0;display:grid;place-items:center;background:linear-gradient(#fff795,#ffbb23 54%,#ff8c16) padding-box,linear-gradient(white,#ffe480,#feae26) border-box;color:#6e2d07;text-shadow:0 1px 0 #fffb9a;font:900 30px/27px Arial}
+#options{left:148px}
+#dialog.utility{width:500px;padding:17px 15px 15px;background:radial-gradient(ellipse at top,#68418b,transparent 60%),linear-gradient(#362651,#1d1739) padding-box,var(--line) border-box}
+#dialog.utility h2{font-size:28px;line-height:36px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff2b3}
+#dialog.utility h2:before,#dialog.utility h2:after{content:'';width:42px;height:9px;clip-path:polygon(0 50%,80% 0,100% 50%,80% 100%);background:var(--line)}
+#dialog.utility h2:after{transform:rotate(180deg)}
+#dialog.utility .tabs{display:flex;background:#180f2dbb;border:1px solid #9271a1;padding:3px;border-radius:13px;margin:13px 0 10px}
+.inset{background:#160f2dcc;border:1px solid #806390;border-radius:16px;overflow:hidden;text-align:left}
+.how{display:flex;align-items:center;gap:14px;padding:13px 15px}
+.how+.how{border-top:1px solid #957bad50}
+.how strong{color:#ffe395;display:block;margin-bottom:5px;font-size:20px}
+.how p,.note2{font:16px/1.3 N,Arial,sans-serif;color:#f6f0ff;text-shadow:none}
+.how aside{flex:none;width:66px;display:flex;justify-content:center;align-items:center;position:relative}
+.how aside img{width:55px}
+.how aside img+img{margin-left:-8px}
+.how aside.multi img{width:26px;height:37px}
+.how aside i{position:absolute;left:-7px;top:-6px;background:#583e86;border:1px solid #d9b1ff;border-radius:50%;width:22px;text-align:center;font:16px/20px L}
+.how aside em{color:#ffcf44;font:30px L}
+.heroIcon{height:38px;width:38px;overflow:hidden;position:relative;border:1.5px solid #fbd281;border-radius:50%;background:linear-gradient(#a35136,#421632)}
+.heroIcon img{position:absolute;height:51px;left:50%;top:-1px;transform:translateX(-50%)}
+.note2{margin:10px 0 0;font:15px/1.2 N,H,sans-serif;color:#dcd0f5}
+#game .tools button{position:static;width:49px;height:auto}
+.tools button:active,.plus:active{transform:scale(.94)}
+.plus:before{content:'';position:absolute;inset:-6px}
+#game #wallet>span{font-size:13px}
+#game #wallet img{width:17px}
+#game #funds{max-width:82px;font-size:18px;white-space:nowrap}
+.compact #wallet{width:129px}
+.compact .plus{top:6px}
+.compact .tools{left:311px;top:66px;gap:3px}
+.compact #game .tools button{width:46px}
+.compact .tools span{display:none}
+.compact .tools svg{width:36px;height:36px}
+#dialog.utility{display:flex;flex-direction:column}
+.utility .tabs button{flex:1;line-height:34px;font-size:17px;color:#d4c5ec;border-radius:10px}
+.utility .tabs button[aria-pressed=true]{background:linear-gradient(#fff697,#ffb638 65%,#f99e21);color:#512009;text-shadow:0 1px 0 #fff6}
+.utility .tabs button:focus-visible{outline-offset:-3px}
+#ruleContent,#recordRows{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bb97cf transparent}
+#ruleContent{height:389px}
+.utility .switches{margin-top:10px}
+.utility .how{padding:10px 12px;gap:12px}
+.utility .how aside em{font-size:19px;color:#ffdc6d;white-space:nowrap}
+.utility .how aside img{max-height:52px;object-fit:contain}
+.ruleNote,.empty{padding:13px;text-align:center;font:16px/1.25 N,H,sans-serif;color:#e2d3ff}
+.recordHead,.outcome{display:grid;grid-template-columns:repeat(3,1fr);place-items:center;position:relative}
+.recordHead{padding:8px 0;background:linear-gradient(#503465,#352648);border-bottom:1px solid #a58196;font-size:16px;color:#ffedbe}
+.recordHead .heroIcon{width:50px;height:50px;margin:0 auto 4px;box-shadow:0 2px 4px #120922}
+.recordHead .heroIcon img{height:73px}
+#recordRows{height:282px}
+.outcome{height:56px;border-bottom:1px solid #9480a32e}
+.outcome:first-child{background:linear-gradient(90deg,#d18a332a,#ae642612)}
+.outcome small{position:absolute;left:0;background:linear-gradient(#fff4af,#ffbc35);border-radius:0 12px 12px 0;padding:4px 8px;color:#61200e;text-shadow:none;font-size:14px}
+.outcome span{width:41px;height:41px;display:grid;place-items:center;border-radius:50%;font-size:16px}
+.won{background:linear-gradient(#ff5050,#da1126);border:1px solid #ff9981;color:white;box-shadow:0 2px 0 #7b1226,0 0 10px #ff4a3c40;text-shadow:0 1px 2px #8f1122}
+.lost{background:linear-gradient(#f4f0f4,#c5c0cf);color:#514858;text-shadow:none}
+.compact #dialog.utility{padding:8px 15px}
+.compact #dialog.utility .tabs{margin:5px 0}
+.compact #ruleContent{height:242px}
+.compact #recordRows{height:201px}
+.compact .outcome{height:50px}
+.compact .recordHead{padding:4px 0}
+.compact .note2{margin-top:5px}
 </style></head>
 <body>
 <div id="phone"><div id="room" aria-hidden="true" hidden><div class="room-head"></div><div class="room-list"></div><div class="room-foot"></div></div><div id="safe" aria-hidden="true" hidden></div>
@@ -435,13 +508,13 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webki
  </g>
  <path d="M19 9L21 16 28 18 21 20 19 27 17 20 10 18 17 16ZM81 21L83 28 90 30 83 32 81 39 79 32 72 30 79 28Z" fill="#fff8b3"/>
 </svg><span class="pill">Rankings</span></button>
-<button id="rules" class="pill"></button>
+<div class="tools"><button id="rules"><svg viewBox="0 0 24 24"><path stroke-width="3.4" d="M6.8 7.4C7.6 1 18 1.7 17 8c-.5 3.2-5 3.4-5 6.4M12 20v.15"/></svg><span>Rules</span></button><button id="history"><svg viewBox="0 0 24 24"><path d="M2 4v5h5M2.5 9a9.5 9.5 0 1 1 1 8M12 6.5V12l4 2.5"/></svg><span>History</span></button></div>
 <div id="clock"><b></b></div><span id="prompt" class="pill"></span>
 </header>
 <section id="lanes"></section>
 <footer>
 <div id="stats"><div><span id="myLabel"></span><b id="mySum"></b></div><div><span id="allLabel"></span><b id="sum"></b></div></div>
-<div id="wallet"><span><img data-pic="k7" alt=""><span id="walletLabel">My Beans</span></span><b id="funds"></b></div>
+<div id="wallet"><span><img data-pic="k7" alt=""><span id="walletLabel">My Beans</span></span><b id="funds"></b><button class="plus" id="topUp">+</button></div>
 <div id="options"></div><div id="legend"></div>
 <button id="resume" hidden></button>
 </footer>
@@ -595,6 +668,11 @@ function init(){
   b.onclick=()=>{choice=i;select();tone(430+i*120)};el('options').append(b);
   el('legend').insertAdjacentHTML('beforeend','<div>'+img('seal'+i,'seal')+signs[i]+'</div>')
  }
+ el('history').onclick=()=>open('history');
+ el('topUp').onclick=()=>{
+  // A platform host can handle the request and prevent the practice fallback.
+  if(window.dispatchEvent(new CustomEvent('rune-raid:top-up',{cancelable:true})))open('topUp')
+ };
  el('rules').onclick=()=>open('rules');el('treasure').onclick=()=>open('rank');
  el('cover').onclick=e=>{if(e.target===el('cover'))close()};
  document.addEventListener('keydown',e=>{
@@ -639,7 +717,11 @@ function fit(){
 function language(){
  document.documentElement.lang=hi?'hi':'en';panel.classList.toggle('quiet',quiet);
  el('myLabel').textContent=tr('My total','मेरा कुल');el('allLabel').textContent=tr('All players','सभी खिलाड़ी');el('walletLabel').textContent=tr('My Beans','मेरे Beans');
- el('rules').textContent=tr('?  Rules','?  नियम');
+ for(const [id,label] of [['rules',tr('Rules','नियम')],['history',tr('History','रिकॉर्ड')]]){
+  el(id).querySelector('span').textContent=label;
+  el(id).setAttribute('aria-label',label)
+ }
+ el('topUp').setAttribute('aria-label',tr('Top up Beans','Beans जोड़ें'));
  if(view)paint(view,true)
 }
 function select(){$$('.opt').forEach((b,i)=>b.setAttribute('aria-pressed',i===choice))}
@@ -1095,7 +1177,9 @@ function paint(v,refresh=false){
  });
  const needsCue=reveal&&elapsed>=MARK_AT&&markedRound!==v.round;
  if((hit&&(change||refresh))||needsCue||(reveal&&refresh&&markedRound===v.round))highlight(v);
+ rememberRound(v);
  if(modal==='rank')showBoard(v);
+ if(modal==='topUp'||modal==='low')el('rescue').hidden=!!v.phase||v.balance>=100||!!sum(v.mine);
  previous=v;
  if(ph===3&&!previewOpen){const remaining=Math.ceil(Math.max(0,v.until-now())/1000);
    el('resume').textContent=tr('View rewards · Next raid in ','इनाम · अगली लड़ाई ')+remaining+'s';
@@ -1185,13 +1269,92 @@ function victory(d,v){
   '<div class="share"><span>'+tr('You received','आपको मिले')+'</span><b>+'+fmt(v.bonus)+' Beans</b></div><button id="next" class="cta">'+tr('CONTINUE','आगे बढ़ें')+'</button>';
  el('next').onclick=close
 }
+// Keep only completed rounds from this browser. Preview hands stay out of the log.
+const recordLimit=50;
+function savedRounds(){
+ try{
+  const rows=JSON.parse(get('results','[]'));
+  return rows.filter(r=>Number.isInteger(r.mask)&&r.mask>0&&r.mask<8&&typeof r.played==='boolean').slice(0,recordLimit)
+ }catch{return []}
+}
+const records=savedRounds();
+let recordedRound,personalOnly=false,rulePage=0;
+function rememberRound(v){
+ if(review||previewOpen||demo==='toast'||v.phase<2||!v.hands||recordedRound===v.round)return;
+ recordedRound=v.round;
+ const mask=winningIndices(v).reduce((bits,i)=>bits|(1<<i),0);
+ records.unshift({mask,played:sum(v.mine)>0});
+ if(records.length>recordLimit)records.pop();
+ set('results',JSON.stringify(records));
+ if(modal==='history'&&(!personalOnly||records[0].played))renderRecords()
+}
+function tabs(labels,selected){
+ return '<div class="tabs">'+labels.map((label,i)=>'<button aria-pressed="'+(i===selected)+'">'+label+'</button>').join('')+'</div>'
+}
+function renderRecords(){
+ const list=el('recordRows'),rows=personalOnly?records.filter(r=>r.played):records;
+ const oldTop=list.scrollTop;
+ list.innerHTML=rows.map((r,j)=>'<div class="outcome">'+
+  (j===0?'<small>'+tr('New','नया')+'</small>':'')+
+  heroes.map((hero,i)=>{
+   const win=r.mask&(1<<i),label=win?tr('Win','जीत'):tr('Fail','हार');
+   return '<span class="'+(win?'won':'lost')+'" aria-label="'+hero+' '+label+'">'+label+'</span>'
+  }).join('')+'</div>').join('')||
+  '<p class="empty">'+(personalOnly?tr('Your completed bets will appear here.','आपके पूरे हुए दाँव यहाँ दिखेंगे।'):tr('Results appear after the first round.','पहले राउंड के बाद नतीजे दिखेंगे।'))+'</p>';
+ if(oldTop&&rows.length)list.scrollTop=oldTop+list.firstElementChild.offsetHeight
+}
+function historyDialog(d,exit){
+ personalOnly=false;
+ d.className='utility history';
+ d.innerHTML=exit+'<h2>'+tr('RECORD','रिकॉर्ड')+'</h2>'+
+  tabs([tr('All rounds','सभी राउंड'),tr('My bets','मेरे दाँव')],0)+
+  '<div class="inset"><div class="recordHead">'+heroes.map((hero,i)=>'<div><div class="heroIcon">'+img('h'+i)+'</div>'+hero+'</div>').join('')+
+  '</div><div id="recordRows" tabindex="0"></div></div><p class="note2">'+tr('Last 50 rounds on this device · Latest first','इस डिवाइस के पिछले 50 राउंड · नए पहले')+'</p>';
+ $$('.tabs button').forEach((button,i)=>button.onclick=()=>{
+  personalOnly=!!i;
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b===button));
+  el('recordRows').scrollTop=0;renderRecords()
+ });
+ renderRecords()
+}
+function showRules(){
+ const basics=[
+  [img('k7'),tr('Choose your stake','राशि चुनें'),tr('Select a Beans amount and tap one or more heroes. Tap again to add more.','Beans की राशि चुनें और एक या कई हीरो पर टैप करें। फिर टैप करके राशि बढ़ाएँ।')],
+  [[0,1,2].map(i=>img('face'+i)).join(''),tr('Reveal the runes','पत्थर खोलें'),tr('Each hero draws three runes from the same 52. The best hand wins. Ties share the win.','हर हीरो को 52 में से 3 पत्थर मिलते हैं। सबसे अच्छा हाथ जीतता है। बराबरी पर दोनों जीतते हैं।')],
+  ['<em>×3</em>',tr('Win Beans','Beans जीतें'),tr('Winning bets return 3× including the stake. Net winnings subtract all your bets.','जीत में दाँव सहित 3 गुना मिलता है। शुद्ध जीत में सभी दाँव घटते हैं।')],
+  [img('k14'),tr('Defeat the Boss','बॉस को हराएँ'),tr('Winning bets deal '+R.damageRate+'× damage. The top five and the last hitter share 500,000 Beans.','जीते दाँव से '+R.damageRate+' गुना क्षति होती है। पहले पाँच और अंतिम वार करने वाले में 500,000 Beans बँटते हैं।')]
+ ];
+ const samples=['A A A','9 10 J','5 6 7','3 8 K','8 8 Q','3 7 K'];
+ const hands=ranks.map((rank,i)=>['<em>'+samples[i]+'</em>',rank,[
+  tr('Three of a kind','तीन एक जैसे अंक'),tr('Sequence, same symbol','एक निशान में क्रम'),tr('Sequence, mixed symbols','अलग निशानों में क्रम'),tr('Same symbol, no sequence','एक निशान, बिना क्रम'),tr('Two matching ranks','दो एक जैसे अंक'),tr('Highest rune wins','सबसे बड़ा अंक जीतता है')][i]]);
+ const prizes=[
+  ['#1','200,000'],['#2','100,000'],['#3–5','50,000 '+tr('each','प्रति खिलाड़ी')],[img('k15'),'50,000']
+ ].map(([icon,amount],i)=>[i===3?icon:'<em>'+icon+'</em>',amount+' Beans',i===3?tr('Last hit · Can stack with a rank prize','अंतिम वार · रैंक के साथ भी मिलता है'):tr('Total damage rank','कुल क्षति की रैंक')]);
+ const notes=[
+  tr('Practice Beans only. Other players may be simulated.','केवल अभ्यास के Beans हैं। कुछ खिलाड़ी कंप्यूटर के हैं।'),
+  tr('Strongest first. All symbols are equal. Runs start with A–K–Q, then A–2–3, then K–Q–J.','सबसे मजबूत पहले। सभी निशान बराबर हैं। क्रम में A–K–Q, फिर A–2–3, फिर K–Q–J हैं।'),
+  tr('Paid only when the Boss falls. Earlier contributors win damage ties. Damage does not change round payouts.','बॉस हारने पर ही इनाम मिलता है। बराबरी पर पहले योगदान वाले को बढ़त मिलती है। क्षति से राउंड की जीत नहीं बदलती।')
+ ];
+ const box=el('ruleContent');
+ box.innerHTML=[basics,hands,prizes][rulePage].map(([icon,title,desc],i)=>'<div class="how"><aside class="'+(rulePage===0&&i===1?'multi':'')+'">'+icon+(rulePage===0?'<i>'+(i+1)+'</i>':'')+'</aside><div><strong>'+title+'</strong><p>'+desc+'</p></div></div>').join('')+'<p class="ruleNote">'+notes[rulePage]+'</p>';
+ box.scrollTop=0;
+ $$('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===rulePage))
+}
 function open(type){
  if(!modal)modalFocus=document.activeElement;
  stopSkill();modal=type;panel.classList.add('modal');el('game').inert=true;el('cover').hidden=false;
  const d=el('dialog');d.className=type==='slain'?'podium':'';
  const exit='<button aria-label="'+tr('Close','बंद करें')+'" class="close">×</button>';
- if(type==='rules'){
-  d.innerHTML=exit+'<h2>'+tr('HOW TO PLAY','खेल के नियम')+'</h2><div id="guide" tabindex="0"><p>'+tr('Choose a Beans amount. Tap one or more heroes to support them. Tap again to add more before time runs out.','Beans की राशि चुनें। समय समाप्त होने से पहले किसी भी हीरो को एक या कई बार चुनें।')+'</p><p>'+tr('Each hero draws 3 stones from the same 52. Sun, Moon, Wing and Peak are equal. Highest hand attacks.','हर हीरो को 52 में से 3 पत्थर मिलते हैं। चारों निशान बराबर हैं। सबसे अच्छा हाथ हमला करता है।')+'</p><div class="ranks">'+ranks.map((x,i)=>'<span>'+(i+1)+'. '+x+'</span>').join('')+'</div><p>'+tr('Matching three ranks beats a run of one symbol, then a run, one symbol, a pair and high stone. A–K–Q leads A–2–3, then K–Q–J. Equal best hands share the win.','तीन एक जैसे अंक सबसे अच्छे हैं। क्रम में A–K–Q, फिर A–2–3, फिर K–Q–J हैं। बराबर होने पर दोनों जीतते हैं।')+'</p><p>'+tr('Winning support returns 3× in total. Boss damage = winning support × '+R.damageRate+'. Damage does not change the round payout. Net result deducts all your support. Spectators spend nothing.','जीतने वाले हीरो की राशि का कुल 3 गुना मिलता है। बॉस को क्षति = विजेता पर लगी राशि × '+R.damageRate+'। क्षति से राउंड की जीत नहीं बदलती। परिणाम में पूरी लगाई राशि घटती है।')+'</p><p>'+tr('Tap Rankings to see total damage for this boss. Rank rewards are paid only when the boss falls, never per round. 500,000 Beans per boss. Rank 1 gets 200,000. Rank 2 gets 100,000. Ranks 3–5 get 50,000 each. Last hit gets 50,000, even if you also win a rank prize. Earlier contributors break ties. Practice Beans only. Other players may be simulated.','कुल क्षति के लिए रैंकिंग देखें। हर बॉस पर 500,000 Beans। बॉस हारने पर ही इनाम मिलता है। पहली रैंक को 200,000 और दूसरी को 100,000 मिलते हैं। तीसरी से पाँचवीं रैंक तक हर खिलाड़ी को 50,000 मिलते हैं। अंतिम वार के लिए 50,000 और मिलते हैं। बराबरी पर पहले योगदान वाले को बढ़त मिलती है। केवल अभ्यास के Beans हैं। कुछ खिलाड़ी कंप्यूटर के हैं।')+'</p></div><div class="switches"><button id="lang">'+tr('हिन्दी','English')+'</button><button id="sound" aria-pressed="'+!mute+'">'+tr('Sound ','ध्वनि ')+(mute?'OFF':'ON')+'</button><button id="reduce" aria-pressed="'+quiet+'">'+tr('Less motion','कम गति')+'</button></div>';
+ if(type==='history'){
+  historyDialog(d,exit)
+ }else if(type==='rules'){
+  d.className='utility';
+  rulePage=0;
+  d.innerHTML=exit+'<h2>'+tr('HOW TO PLAY','खेल के नियम')+'</h2>'+
+   tabs([tr('Basics','खेल'),tr('Hand ranks','हाथ की रैंक'),tr('Boss rewards','बॉस इनाम')],0)+
+   '<div class="inset" id="ruleContent" tabindex="0"></div><div class="switches"><button id="lang">'+tr('हिन्दी','English')+'</button><button id="sound" aria-pressed="'+!mute+'">'+tr('Sound ','ध्वनि ')+(mute?'OFF':'ON')+'</button><button id="reduce" aria-pressed="'+quiet+'">'+tr('Less motion','कम गति')+'</button></div>';
+  $$('.tabs button').forEach((button,i)=>button.onclick=()=>{rulePage=i;showRules()});
+  showRules();
   el('lang').onclick=()=>{hi=!hi;set('lang',hi?'hi':'en');language();open('rules')};
   el('sound').onclick=()=>{mute=!mute;set('mute',+mute);initAudio();tone(620);open('rules')};
   el('reduce').onclick=()=>{quiet=!quiet;set('reduce',+quiet);panel.classList.toggle('quiet',quiet);open('rules')}
@@ -1200,8 +1363,9 @@ function open(type){
  }else if(type==='slain'){
   victory(d,view)
  }else{
-  d.innerHTML=exit+'<h2>'+tr('LOW BALANCE','कम बैलेंस')+'</h2><p class="note">'+tr('Choose a smaller amount or collect practice Beans when your balance falls below 100.','कम राशि चुनें। बैलेंस 100 से कम होने पर अभ्यास के Beans लें।')+'</p>'+(view.balance<100&&!sum(view.mine)?'<button class="cta" id="rescue">+1,000 Beans</button>':'');
-  if(el('rescue'))el('rescue').onclick=()=>{close();send({op:'rescue'})}
+  d.innerHTML=exit+'<h2>'+(type==='topUp'?tr('TOP UP BEANS','Beans जोड़ें'):tr('LOW BALANCE','कम बैलेंस'))+'</h2><p class="note">'+(type==='topUp'?tr('Practice mode · No purchases. Collect 1,000 free Beans before betting when your balance is below 100.','अभ्यास मोड में खरीदारी नहीं होती। जब बैलेंस 100 से कम हो तो दाँव से पहले 1,000 मुफ़्त Beans लें।'):tr('Choose a smaller amount or collect practice Beans when your balance falls below 100.','कम राशि चुनें या बैलेंस 100 से कम होने पर अभ्यास के Beans लें।'))+'</p>'+'<button class="cta" id="rescue">+1,000 Beans</button>';
+  el('rescue').hidden=!!view.phase||view.balance>=100||!!sum(view.mine);
+  el('rescue').onclick=()=>{close();send({op:'rescue'})}
  }
  d.setAttribute('aria-label',d.querySelector('h2').textContent);
  if(d.querySelector('.close'))d.querySelector('.close').onclick=close;
