@@ -502,13 +502,53 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webki
 .winTotals span:nth-child(2) b{color:#ffdc66}
 .winTotals .positive{color:#84edb4}.winTotals .negative{color:#ffa29a}
 .personal .note2{font-size:14px}
+#boss{overflow:visible;--kick:1}
+#torso,#sway{position:absolute;inset:0;transform-origin:50% 84%}
+#sway{animation:idle var(--pace) ease-in-out infinite;will-change:transform}
+#boss #torso #titan,#boss #torso img{position:absolute;top:0;left:0;width:100%;animation:none;transition:opacity .16s ease-out;opacity:0}
+#panel:not([data-boss="0"]) #boss #torso img{top:5px}
+#panel:not([data-boss="0"]) #boss #torso #fall{width:79%;left:10.5%;top:0}
+#panel[data-boss="1"]:not(.compact) #boss #torso img:not(#fall){top:4px;left:2%;width:96%}
+#boss:not(.hurt):not(.dead) #torso #titan,#boss.hurt #torso #wound,#boss.dead #torso #fall{opacity:1}
+#boss.hurt #torso img{transition-duration:65ms}
+#boss.dead #torso img{transition-duration:110ms}
+#boss.hurt #torso{animation:stagger .66s both}
+#boss.dead #torso{animation:drop .96s both}
+#boss.dead #sway,.modal #sway,.paused #sway{animation-play-state:paused}
+#boss #torso i{pointer-events:none}
+#boss.hurt #torso:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#ffefbfaa,transparent 56%);animation:hitLight .18s ease-out both}
+@keyframes hitLight{from{opacity:.95}to{opacity:0}}
+@keyframes idle{
+ 0%,100%{transform:translate3d(0,1px,0) rotate(-.35deg)}
+ 34%{transform:translate3d(1px,-3px,0) rotate(.2deg) scale(1.008,1.022)}
+ 49%{transform:translate3d(1.4px,-3.6px,0) rotate(.35deg) scale(1.009,1.025)}
+ 84%{transform:translate3d(-.6px,.5px,0) rotate(-.22deg) scale(1.002,.999)}}
+@keyframes stagger{
+ 0%{transform:none;animation-timing-function:ease-out}
+ 6%,11%{transform:translateY(3px) scale(1.028,.945);animation-timing-function:cubic-bezier(.2,.8,.35,1)}
+ 33%{transform:translate(calc(8px * var(--kick)),-8px) rotate(calc(3.8deg * var(--kick))) scale(.975,1.03);animation-timing-function:ease-in-out}
+ 67%{transform:translate(calc(-2px * var(--kick)),3px) rotate(calc(-1deg * var(--kick))) scale(1.012,.984);animation-timing-function:ease-out}
+ 100%{transform:none}}
+@keyframes drop{
+ 0%{transform:translateY(-6px) rotate(calc(3deg * var(--kick)));animation-timing-function:ease-in}
+ 39%{transform:translateY(15px) scale(1.05,.87) rotate(calc(6deg * var(--kick)));animation-timing-function:ease-out}
+ 54%{transform:translateY(6px) scale(.99,1.015);animation-timing-function:ease-in-out}
+ 72%{transform:translateY(12px) scale(1,.96);opacity:1}
+ 100%{transform:translateY(14px) scale(1,.96);opacity:.62}}
+#panel.quiet #boss #torso:after{display:none}
+#panel.quiet #boss #torso img{transition:opacity .16s linear!important}
+#panel #skill{height:62%;pointer-events:none}
+#panel .actor{transform-origin:50% 90%}
+#boss.hurt.recover #torso #wound{opacity:0}
+#boss.hurt.recover #torso #titan{opacity:1}
+#boss.hurt.recover #torso img{transition-duration:.19s}
 </style></head>
 <body>
 <div id="phone"><div id="room" aria-hidden="true" hidden><div class="room-head"></div><div class="room-list"></div><div class="room-foot"></div></div><div id="safe" aria-hidden="true" hidden></div>
 <main id="panel" aria-label="Rune Raid">
 <section id="game">
 <header id="sky">
-<div id="aura"></div><div id="boss"><img id="titan" alt="Molten Titan"><i></i></div>
+<div id="aura"></div><div id="boss"><div id="sway"><div id="torso"><img id="titan" alt="Molten Titan"><img id="wound" alt=""><img id="fall" alt=""><i></i></div></div></div>
 <div id="health"><h1>MOLTEN TITAN</h1><div id="gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Boss HP"><i></i><b></b><span></span></div></div>
 <button id="treasure"><svg viewBox="0 0 100 76" aria-hidden="true">
  <defs>
@@ -780,7 +820,7 @@ function particle(html,cls,x,y,frames,ms,delay=0){
  if(a)a.onfinish=()=>p.remove();
  else{
   if(cls==='coin'){
-   ['--start','--mid','--end'].forEach((key,i)=>p.style.setProperty(key,frames[i].transform));
+   ['--start','--mid','--end'].forEach((key,i)=>p.style.setProperty(key,frames[[0,Math.floor(frames.length/2),frames.length-1][i]].transform));
    p.style.animation='betFly '+ms+'ms ease-out '+delay+'ms both'
   }else{
    p.style.setProperty('--life',ms+'ms');p.classList.add('fade')
@@ -799,10 +839,22 @@ function support(e){
  if(quiet)return;
  // Keep the newest bet visible even when many taps arrive together.
  while(el('fx').querySelectorAll('.coin').length>24)el('fx').querySelector('.coin').remove();
- const sx=e.me?192+97*R.stakes.indexOf(e.n):x+65,sy=e.me?(compact?401:515):y+24,ey=e.me?(compact?319:414):(compact?294:382);
- for(let j=0;j<3;j++)particle(img('k7','fly'),'coin',0,0,[[sx,sy,.5],[(sx+x)/2-21,(sy+ey)/2-14,1.1],[x,ey,.76]].map(([a,b,s],i)=>({transform:'translate('+(a-10)+'px,'+(b-9)+'px) scale('+s+') rotate('+(i*150)+'deg)',opacity:i===2?0:1})),500,j*72)
+ const sx=e.me?193+97*R.stakes.indexOf(e.n):x+53,sy=e.me?(compact?404:517):y+18;
+ const ex=x+37,ey=compact?317:418;
+ for(let j=0;j<3;j++){
+  const frames=Array.from({length:10},(_,k)=>{
+   const u=k/9,px=sx+(ex-sx)*u+Math.sin(u*Math.PI)*(j-1)*22;
+   const py=sy+(ey-sy)*u-4*u*(1-u)*(e.me?48:22);
+   return {transform:'translate('+(px-10)+'px,'+(py-9)+'px) scale('+(.58+.46*Math.sin(u*Math.PI))+') rotate('+(u*315)+'deg)',opacity:k===9?0:1}
+  });
+  const coin=particle(img('k7','fly'),'coin',0,0,frames,430,j*57);
+  const a=coin?.getAnimations?.()[0];
+  a?.effect?.updateTiming?.({easing:'linear'})
+ }
+ const value=lanes[e.i].querySelector(e.me?'.mine':'.total');
+ play(value,[{transform:'none'},{transform:'scale(1.09)',offset:.32},{transform:'scale(.98)',offset:.73},{transform:'none'}],245,375)
 }
-const MARK_AT=640, FLIGHT=620, CONTACT_LEAD=160, LAUNCH_AT=R.STRIKE-FLIGHT-CONTACT_LEAD;
+const MARK_AT=640, FLIGHT=560, LAUNCH_AT=R.STRIKE-FLIGHT;
 let markedRound=-1,attackRound=-1;
 function winningIndices(v){
  const max=Math.max(...v.hands.map(h=>h.score));
@@ -840,17 +892,17 @@ function revealCues(v){
 function scheduleReveal(v,elapsed){
  const token=phaseToken;
  for(const at of [MARK_AT,LAUNCH_AT]){
-  if(elapsed<at)setTimeout(()=>{if(token===phaseToken)revealCues(v)},at-elapsed)
+  if(elapsed<at)setTimeout(()=>{if(token===phaseToken&&view?.start===v.start)revealCues(v)},at-elapsed)
  }
 }
 const skins=[
  ['#ff6729','#ffb440',4,1],['#41caff','#c5fcff',3.7,-1],['#8ecb2f','#ccff5f',4.7,1],
  ['#ae41ff','#ff92ff',3.25,-1],['#f39016','#ffef53',3,1]
 ];
-let poseTimers=[],bossImages=[],previousBoss=-1;
+let poseTimers=[],previousBoss=-1;
 function pose(p){
  el('boss').className=['','hurt','dead'][p];
- el('titan').src=bossImages[p].src
+
 }
 function shards(id){
  if(quiet||modal||document.hidden)return;
@@ -876,8 +928,9 @@ function paintBoss(v){
   panel.style.setProperty('--pace',pace+'s');panel.style.setProperty('--lean',lean*3+'deg');
   panel.dataset.boss=id;
   $('h1').textContent=b.name;el('titan').alt=b.name;
-  bossImages=Array.from({length:3},(_,j)=>{
-   let pic=new Image();pic.src=id?art['beast'+id+j]:art[['B0','B4','B5'][j]];return pic
+  ['titan','wound','fall'].forEach((key,j)=>{
+   const pic=el(key);pic.src=id?art['beast'+id+j]:art[['B0','B4','B5'][j]];
+   pic.decode?.().catch(()=>{})
   });
   previousBoss=id
  }
@@ -891,19 +944,24 @@ function paintBoss(v){
   return
  }
  const ms=Math.max(0,now()-v.start-R.ENTRY-R.STRIKE);
- if(k===3||ms>=720){pose(v.hp?0:2);return}
+ if(k===3||ms>=680){pose(v.hp?0:2);return}
  const after=(fn,at)=>poseTimers.push(setTimeout(fn,Math.max(0,at-ms)));
- if(v.hp===0&&ms>=540){pose(2);return}
+ const hero=winningIndices(v)[0];
+ holder.style.setProperty('--kick',[1,.34,-1][hero]);
+ if(!v.hp&&ms>=305){pose(2);return}
  pose(1);shards(id);
  if(v.hp){
-  after(()=>{pose(0);play(holder,[{transform:'translateY(4px)'},{transform:'translateY(0)'}],230)},680)
- }else{
-  after(()=>{pose(2);tone(69,.39,0,'triangle');
-   play(sky,[{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(-1px)'},{transform:'translateY(0)'}],200)
-  },540)
+  after(()=>holder.classList.add('recover'),465);
+  after(()=>pose(0),670)
+ }
+ else{
+  after(()=>{pose(2);tone(68,.34,.02,'triangle')},305);
+  after(()=>{
+   shards(id);
+   play(holder,[{translate:'0 0'},{translate:'0 4px'},{translate:'0 0'}],170)
+  },680)
  }
 }
-// Contact leads recoil. Fade the bright center first and keep sparks on the perimeter.
 let frameId=0;
 const canvas=el('skill');
 let ctx;
@@ -914,10 +972,17 @@ function stopSkill(){
  if(ctx)ctx.clearRect(0,0,540,572)
 }
 const palette=[['#ff350e','#ff9b12','#fff9b2'],['#245bff','#3bcaff','#e1ffff'],['#00975d','#5bff96','#efffb3']];
+const halos=new Map();
 function halo(x,y,r,col,alpha=1){
  if(r<.5||alpha<=0)return;
- const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(.32,col+'98');g.addColorStop(1,col+'00');
- ctx.save();ctx.globalAlpha*=alpha;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()
+ let stamp=halos.get(col);
+ if(!stamp){
+  stamp=document.createElement('canvas');stamp.width=stamp.height=128;
+  const brush=stamp.getContext('2d'),g=brush.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,col);g.addColorStop(.32,col+'98');g.addColorStop(1,col+'00');
+  brush.fillStyle=g;brush.fillRect(0,0,128,128);halos.set(col,stamp)
+ }
+ const a=ctx.globalAlpha;ctx.globalAlpha=a*alpha;ctx.drawImage(stamp,x-r,y-r,2*r,2*r);ctx.globalAlpha=a
 }
 function path(points,color,w,alpha=1){
  if(!points.length||alpha<=0)return;
@@ -987,7 +1052,7 @@ function launch(i,from,to,t){
  const [sx,sy]=from,[x,y]=to,p=palette[i],isHammer=i===1;
  const charge=clamp(t*3);
  ctx.save();
- ctx.globalAlpha=1-clamp((t-.26)*3.7);
+ ctx.globalAlpha*=1-clamp((t-.26)*3.7);
  halo(sx,sy,26+charge*50,p[0],.83);halo(sx,sy,34*charge,p[1]);
  ring(sx,sy,8+charge*41,.43,p,(i-1)*.42);ctx.restore();
  if(i===0){
@@ -1003,15 +1068,15 @@ function launch(i,from,to,t){
    }
   }
  }else if(isHammer){
-  const k=clamp((t-.1)/.9);
-  const a=[sx-24,sy-4],mid=[(sx+x)/2+70,y-108];
+  const k=clamp((t-.1)/.9)**1.32;
+  const a=[sx-24,sy-4],mid=[(sx+x)/2+62,y-24];
   const [u,v]=ray(a,mid,to,k,.32,p,1.7);
-  const seed=Math.floor(t*13);
+  const seed=Math.floor(t*10);
   if(t>.09)for(const side of [-1,1])lightning([sx+side*34,sy],[u,v],seed+side,p,.69);
   hammer(u,v,-.75+k*(tau+.75),.62+.7*Math.sin(k*2.4))
  }else{
   for(const side of [-1,1,0]){
-   const k=clamp((t-(side===0?.35:.16))/(side===0?.65:.84));if(!k)continue;
+   const k=clamp((t-(side===0?.32:.16))/(side===0?.68:.84))**1.12;if(!k)continue;
    const a=[sx+19,sy+2],b=[x+side*16,y-side*19],mid=[(sx+x)/2+side*40,(sy+y)/2-31-side*60];
    const [u,v]=ray(a,mid,b,k,.4,p,side?.72:1.1);
    const [u0,v0]=arcPoint(a,mid,b,k-.015);
@@ -1021,7 +1086,7 @@ function launch(i,from,to,t){
 }
 function hitFX(i,x,y,k){
  const p=palette[i],ease=1-(1-k)**3;
- ctx.save();ctx.globalAlpha=1-k*k;
+ ctx.save();ctx.globalAlpha*=1-k*k;
  halo(x,y,86+ease*41,p[0],.84*(1-k));halo(x,y,38*(1-k),p[2]);
  if(i===0){
   for(const side of [-1,1]){
@@ -1057,7 +1122,7 @@ function hitFX(i,x,y,k){
 function drawSkill(v){
  stopSkill();if(modal||document.hidden)return;
  const ids=winningIndices(v),begin=now();
- const flight=Math.min(FLIGHT,Math.max(120,v.until-begin-CONTACT_LEAD));
+ const flight=Math.max(1,v.until-begin);
  if(!ctx||ctx.isContextLost?.()){
   for(const i of ids){
    const icon=particle(['⚔','ϟ','➶'][i],'skillAlt',96+i*174,compact?147:220,
@@ -1066,24 +1131,40 @@ function drawSkill(v){
   }
   return
  }
+ paintSkill(ids,v.until,false)
+}
+// Only the settlement frame starts the impact. This keeps recoil, sparks and HP together.
+function paintSkill(ids,at,hit){
+ if(!ctx||modal||document.hidden||ctx.isContextLost?.())return;
+ const h=compact?432:572,coverage=Math.ceil(h*.62),d=Math.min(1.5,Math.max(1,innerWidth*devicePixelRatio/540));
+ const width=Math.round(540*d),height=Math.round(coverage*d);
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+ ctx.setTransform(width/540,0,0,height/coverage,0,0);
+ const x=compact?95:270,y=compact?56:79;
  const render=()=>{
   if(modal||document.hidden)return stopSkill();
-  const h=compact?432:572,elapsed=now()-begin,contact=elapsed>=flight,t=clamp(contact?(elapsed-flight)/260:elapsed/flight);
-  const d=Math.min(2,Math.max(1,Math.ceil(canvas.clientWidth*devicePixelRatio/540)));
-  if(canvas.width!==540*d||canvas.height!==h*d){canvas.width=540*d;canvas.height=h*d}
-  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,540,h);
-  if(t>=1){frameId=0;return}
-  const x=compact?95:270,y=compact?56:79;
+  const dt=now()-at,t=hit?clamp(dt/365):clamp(1+dt/FLIGHT);
+  ctx.clearRect(0,0,540,coverage);
+  if(hit&&t>=1){frameId=0;return}
   for(const i of ids){
-   if(quiet){
-    // In reduced motion mode fade a stationary frame of each hero's skill.
-    ctx.save();ctx.globalAlpha=contact?1-t:clamp(t*4);
-    launch(i,[96+i*174,compact?158:237],[x,y],.76);ctx.restore()
-   }else if(contact){
-    ctx.save();ctx.globalAlpha=1-clamp((t-.21)/.39);hitFX(i,x,y,t);ctx.restore()
+   if(hit){
+    ctx.save();
+    if(quiet)halo(x,y,68,palette[i][1],.56*(1-t));
+    else{
+     const k=clamp((t-.075)/.925);
+     ctx.globalAlpha=1-k;
+     ring(x,y,12+88*(1-(1-k)**3),.78,palette[i]);
+     hitFX(i,x,y,k)
+    }
+    ctx.restore()
+   }else{
+    ctx.save();
+    if(quiet)ctx.globalAlpha=.7*Math.sin(t*Math.PI);
+    launch(i,[96+i*174,compact?158:237],[x,y],quiet?.76:t);
+    ctx.restore()
    }
-   else launch(i,[96+i*174,compact?158:237],[x,y],t)
   }
+  if(!hit&&t===1){frameId=0;return}
   frameId=requestAnimationFrame(render)
  };
  render()
@@ -1091,8 +1172,16 @@ function drawSkill(v){
 function attack(v){
  for(const i of winningIndices(v)){
   const lane=lanes[i];if(!lane.classList.contains('win'))continue;
-  const motions=[['translate(-5px,4px) rotate(-6deg)','translate(13px,-10px) rotate(9deg)'],['translateY(-10px) rotate(-9deg)','translateY(5px) rotate(5deg)'],['translateX(7px) rotate(3deg)','translate(-7px,-4px) rotate(-4deg)']][i];
-  play(lane.querySelector('.actor'),[{transform:'none'},{transform:motions[0],offset:.25},{transform:motions[1],offset:.54},{transform:'none'}],Math.max(100,Math.min(590,v.until-now()-CONTACT_LEAD)));
+  const [pull,release,settle]=[
+   ['translate(-9px,5px) rotate(-7deg)','translate(15px,-8px) rotate(8deg)','translate(3px,-1px) rotate(1deg)'],
+   ['translate(-4px,-7px) rotate(-9deg)','translate(5px,5px) rotate(7deg)','translateY(-3px) rotate(-2deg)'],
+   ['translate(8px,2px) rotate(4deg)','translate(-9px,-6px) rotate(-5deg)','translate(2px,0) rotate(1deg)']
+  ][i];
+  const a=play(lane.querySelector('.actor'),[
+   {transform:'none',easing:'ease-out'},{transform:pull,offset:.23,easing:'cubic-bezier(.56,0,.19,1)'},
+   {transform:release,offset:.48,easing:'ease-out'},{transform:settle,offset:.81,easing:'ease-in-out'},{transform:'none'}
+  ],FLIGHT+145);
+  if(a){a.effect.updateTiming({easing:'linear'});a.currentTime=Math.max(0,FLIGHT-(v.until-now()))}
   if(i===0){tone(430,.16,.13,'triangle');tone(680,.14,.22,'triangle')}
   if(i===1){tone(142,.35,0,'triangle');tone(198,.21,.27)}
   if(i===2)[880,1160,1450].forEach((n,j)=>tone(n,.14,.09+j*.08))
@@ -1100,9 +1189,11 @@ function attack(v){
  drawSkill(v)
 }
 function impact(v){
+ stopSkill();
+ paintSkill(winningIndices(v),now(),true);
 
  particle('−'+fmt(v.dmg),'damage',compact?33:116,compact?79:46,[{opacity:0,translate:'0 19px'},{opacity:1,translate:'0 0',offset:.18},{opacity:1,offset:.75},{opacity:0,translate:'0 -23px'}],1250);
- play(el('sky'),[{transform:'translateY(0)'},{transform:'translateY(4px)'},{transform:'translateY(-3px)'},{transform:'translateY(1px)'},{transform:'translateY(0)'}],250);
+ play(el('aura'),[{opacity:1,transform:'scale(.85)'},{opacity:.55,transform:'scale(1.14)'},{opacity:1,transform:'none'}],340);
  tone(85,.36,0,'triangle');tone(66,.43,.05,'triangle')
 }
 const number=n=>n<1000000?fmt(n):n<1000000000?(n/1e6).toFixed(2)+'M':(n/1e9).toFixed(2)+'B';
@@ -1487,7 +1578,7 @@ function close(){
 }
 function resumeSkill(){
  if(view?.phase!==1||modal||document.hidden||frameId)return;
- if(attackRound===view.round&&view.until-now()>CONTACT_LEAD)drawSkill(view);
+ if(attackRound===view.round&&view.until-now()>0)drawSkill(view);
  else revealCues(view)
 }
 function add(lane){
@@ -1547,7 +1638,7 @@ async function loop(){
   tickLocal(t);
   if(review&&phase===0&&world.phase===1)setReviewCards();
   view=R.state(world,me,t);paint(view);
-  timer=setTimeout(loop,Math.min(view.phase===0?110:260,Math.max(4,view.until-t+1)));return
+  timer=setTimeout(loop,Math.min(view.phase===0?110:260,Math.max(1,view.until-now())));return
  }
  pending=true;let ok=false;
  try{
